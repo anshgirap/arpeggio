@@ -8,7 +8,7 @@ const curriculum = await import(pathToFileURL(`${build}/index.js`));
 
 test("initial curriculum definitions are internally consistent and acyclic", () => {
   assert.doesNotThrow(() => curriculum.validateCurriculum());
-  assert.equal(curriculum.concepts.length, 10);
+  assert.equal(curriculum.concepts.length, 11);
   assert.equal(curriculum.learningPaths.length, 3);
   assert.equal(curriculum.LEARNING_STAGES.length, 5);
 });
@@ -18,12 +18,20 @@ test("prerequisite checks unlock independent beginner branches", () => {
   assert.equal(curriculum.prerequisitesSatisfied("pulse", new Set(["sound-listening"])), true);
   assert.equal(curriculum.prerequisitesSatisfied("basic-rhythm", new Set(["sound-listening", "pulse"])), false);
   assert.equal(curriculum.prerequisitesSatisfied("basic-rhythm", new Set(["pulse", "tempo"])), true);
+  assert.equal(curriculum.prerequisitesSatisfied("semitones", new Set(["musical-notes"])), true);
+  assert.equal(curriculum.prerequisitesSatisfied("semitones", new Set()), false);
+});
+
+test("every Foundations concept has concrete lesson metadata", () => {
+  assert.equal(curriculum.lessons.length, curriculum.concepts.length);
+  assert.ok(curriculum.lessons.every(({ title, description, stages }) => title && description && stages.length === 5));
+  assert.ok(curriculum.lessons.every(({ id }) => !id.startsWith("intro-")));
 });
 
 test("path progress separates completed, available and locked concepts", () => {
   const initial = curriculum.getPathProgress("music-foundations");
   assert.deepEqual(initial.availableConceptIds, ["sound-listening"]);
-  assert.equal(initial.lockedConceptIds.length, 9);
+  assert.equal(initial.lockedConceptIds.length, 10);
 
   const afterListening = curriculum.getPathProgress("music-foundations", ["sound-listening"]);
   assert.deepEqual(afterListening.completedConceptIds, ["sound-listening"]);

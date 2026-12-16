@@ -6,7 +6,7 @@ export const learningPaths: readonly LearningPath[] = [
     name: "Music Foundations",
     description: "Build an intuitive sense of pitch, notes, scales and musical time.",
     objectives: ["Notice how musical sounds differ", "Recognise basic pitch relationships", "Connect note patterns with pulse and rhythm"],
-    conceptIds: ["sound-listening", "pitch", "musical-notes", "note-relationships", "intervals", "octaves", "basic-scales", "pulse", "tempo", "basic-rhythm"],
+    conceptIds: ["sound-listening", "pitch", "musical-notes", "note-relationships", "intervals", "octaves", "semitones", "basic-scales", "pulse", "tempo", "basic-rhythm"],
     level: 1,
   },
   {
@@ -60,6 +60,11 @@ export const concepts: readonly MusicalConcept[] = [
     prerequisiteIds: ["musical-notes", "note-relationships"], relatedIds: ["intervals", "basic-scales"], pathIds: ["music-foundations", "intervals-pitch-relationships"], level: 2,
   },
   {
+    id: "semitones", name: "Semitones", description: "Explore the small pitch steps that connect neighbouring notes.",
+    objectives: ["Hear a one-step pitch change", "Recognise that two semitone steps make a whole tone"],
+    prerequisiteIds: ["musical-notes"], relatedIds: ["intervals", "basic-scales"], pathIds: ["music-foundations"], level: 2,
+  },
+  {
     id: "basic-scales", name: "Basic scales", description: "Explore how selected notes form a recognisable pattern around a home note.",
     objectives: ["Follow a simple scale pattern", "Hear the relationship between a root and other scale notes"],
     prerequisiteIds: ["intervals"], relatedIds: ["musical-notes", "note-relationships"], pathIds: ["music-foundations"], level: 2,
@@ -81,11 +86,11 @@ export const concepts: readonly MusicalConcept[] = [
   },
 ];
 
-// Metadata only: full lesson content belongs to the future Lesson Engine.
+// Lesson-level metadata for each concept in the Foundations path.
 export const lessons: readonly LessonMetadata[] = concepts.map((concept, index) => ({
-  id: `intro-${concept.id}`,
-  title: `Explore ${concept.name.toLowerCase()}`,
-  description: `A short discovery-led introduction to ${concept.name.toLowerCase()}.`,
+  id: `lesson-${concept.id}`,
+  title: concept.id === "pitch" ? "Understanding Pitch" : concept.id === "musical-notes" ? "Understanding Musical Notes" : concept.id === "octaves" ? "Understanding Octaves" : concept.id === "semitones" ? "Understanding Semitones" : concept.name,
+  description: concept.description,
   conceptIds: [concept.id],
   objectives: concept.objectives,
   order: index + 1,
